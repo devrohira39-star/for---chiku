@@ -1,0 +1,2 @@
+# for---chiku
+Scam Alert. ⚠️
