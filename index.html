@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f0f;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 12px;
+    }
+
+    .valentine-text {
+      font-size: 1.6em;
+      font-weight: bold;
+      margin: 18px 0;
+      color: #ff4d6d;
+    }
+
+    .media {
+      width: 100%;
+      position: relative;
+      padding-top: 56.25%;
+    }
+
+    video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Hey ❤️</h1>
+
+  <!-- TEXT stays till end -->
+  <div class="valentine-text">
+    Will you be my Valentine? 💖
+  </div>
+
+  <!-- VIDEO AREA -->
+  <div class="media">
+    <video id="videoPlayer" autoplay muted playsinline>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="newsong.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const videoPlayer = document.getElementById("videoPlayer");
+  const bgMusic = document.getElementById("bgMusic");
+
+  let currentVideo = 1;
+
+  // video1 → video2
+  videoPlayer.addEventListener("ended", () => {
+    if (currentVideo === 1) {
+      videoPlayer.src = "video2.mp4";
+      videoPlayer.play();
+      currentVideo = 2;
+    }
+  });
+
+  // Music play logic (mobile-safe)
+  function playMusic() {
+    bgMusic.play().catch(() => {});
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(playMusic, 500);
+  });
+
+  document.body.addEventListener("click", () => {
+    playMusic();
+  }, { once: true });
+</script>
+
+</body>
+</html>
